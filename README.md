@@ -22,7 +22,7 @@ Notes and visual summaries from the **Anthropic Academy / Claude Certified Archi
 | 4 | Claude Code in Action | 1 hr | ✅ Done | [claude-code-in-action/README.md](claude-code-in-action/README.md) · 🏆 **Certified (8/8)** |
 | 5 | Introduction to Agent Skills | 1 hr | ✅ Done | [introduction-to-agent-skills/README.md](introduction-to-agent-skills/README.md) · all 6 chapters (no quiz) |
 | 6 | Introduction to MCP | 1 hr | ✅ Done | [introduction-to-mcp/README.md](introduction-to-mcp/README.md) · all 11 chapters + final assessment passed (5/7) |
-| 7 | Building with the Claude API | 8 hr | 🔲 Not started | — |
+| 7 | Building with the Claude API | 8 hr | 🚧 In progress | [building-with-the-claude-api/README.md](building-with-the-claude-api/README.md) · course map started |
 | 8 | MCP: Advanced Topics | 1 hr 15 min | 🔲 Not started | — |
 
 > Module 2 also ends with an **Additional Materials** page (not a course, no notes needed unless it contains exam-relevant content).
