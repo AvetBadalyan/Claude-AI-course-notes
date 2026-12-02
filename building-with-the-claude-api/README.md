@@ -254,11 +254,160 @@ Your server receives this response and **forwards the generated text** to the cl
 
 ## Chapter 4: Getting an API key
 
-*(waiting for chapter text)*
+> 📄 Reading page (no video). The next video makes a real request to the Anthropic API, which needs a **secret API key**. This guide shows how to create one in the **Anthropic Console**.
+
+### 🧠 Key Takeaways
+
+- Keys are created in the **Anthropic Console**: `console.anthropic.com`.
+- Path: **Get API Key** (dashboard) → **Create Key** → pick **workspace** + **name** → **copy the key**.
+- The key is shown **only once**. If you close the window without copying it, **delete the old key and generate a new one**.
+- The key **name** is only a label that helps you identify the keys you generate.
+
+### 🪜 Steps to Create an API Key
+
+| # | Step | Details |
+|---|------|---------|
+| 1 | **Open the Anthropic API Console** | Go to `console.anthropic.com` and log in to your Anthropic account |
+| 2 | **Click "Get API Key"** | Button towards the top right of the main dashboard page |
+| 3 | **Click "Create Key"** | Button at the top right of the page |
+| 4 | **Enter workspace and name** | Workspace: **Default**. Name: any label, the lesson uses **"Anthropic Course"** |
+| 5 | **Copy the key** | Shown in a pop-up **once**. Copy it and keep it for the next video |
+
+![Screenshot: Anthropic Console dashboard with Create a prompt, Generate a prompt and Get API Key buttons](assets/L4-getting-an-api-key/console-dashboard.png)
+
+![Screenshot: the Get API Key button highlighted on the dashboard](assets/L4-getting-an-api-key/get-api-key-button.png)
+
+![Screenshot: the Create Key button highlighted on the Create an API key page](assets/L4-getting-an-api-key/create-key-button.png)
+
+![Screenshot: Create API key dialog with workspace Default and key name Anthropic Course](assets/L4-getting-an-api-key/create-key-dialog.png)
+
+### 📝 Quick Reference: Getting an API key (for exam prep)
+
+| Topic | Fact |
+|-------|------|
+| Where | **Anthropic Console** (`console.anthropic.com`) |
+| Button order | **Get API Key** → **Create Key** |
+| Create dialog fields | **Workspace** (Default) + **key name** |
+| Key name purpose | Helps you **identify** your keys |
+| Key visibility | Displayed **once only** |
+| Lost the key? | **Delete** the old key and **generate a new one** |
+
+### 🎓 Memory tip
+
+**Get → Create → Name → Copy.** The key is a one-time display: copy it before closing the pop-up. Link back to Chapter 3: this is the secret key that stays on **your server**, never in client code.
+
+**Key features for exam:**
+- Keys come from the **Anthropic Console**.
+- The key is shown **once**. A lost key cannot be viewed again, so **delete and regenerate**.
+- Creating a key needs a **workspace** (Default) and a **name** (an identification label).
+- The key is **secret**: keep it on the server (see Chapter 3).
 
 ## Chapter 5: Making a request
 
-*(waiting for chapter text)*
+> 📄 Reading page. Makes the first request to the Anthropic API using **Python** in a **Jupyter notebook**.
+
+### 🧠 Key Takeaways
+
+- Install **`anthropic`** (the SDK) and **`python-dotenv`** (loads the `.env` file).
+- Store the key in a **`.env`** file as `ANTHROPIC_API_KEY`. This keeps it out of your code and out of version control. **Always add `.env` to `.gitignore`.**
+- Create a client with `Anthropic()`. 📌 The key is not passed in the code shown, so the SDK presumably reads it from the environment variable set by `load_dotenv()` (my reading, not stated in the lesson).
+- Send a request with **`client.messages.create()`**. It needs **three parameters: `model`, `max_tokens`, `messages`**.
+- **`max_tokens` is a safety limit, not a target.** Claude writes what it thinks is appropriate and only stops early if it hits the cap.
+- **Messages** have a **`role`** (`"user"` or `"assistant"`) and **`content`** (the text).
+- Read the generated text with **`message.content[0].text`**.
+
+### 🛠️ Setting Up Your Environment
+
+| Step | Code / action | Why |
+|------|---------------|-----|
+| 1. Install packages | `%pip install anthropic python-dotenv` | SDK + `.env` loader |
+| 2. Create `.env` file (same directory as the notebook) | `ANTHROPIC_API_KEY="your-api-key-here"` | Keeps the key out of code and version control |
+| 3. Ignore `.env` in git | Add `.env` to `.gitignore` | Prevents accidentally committing the key |
+| 4. Load variables | `from dotenv import load_dotenv` · `load_dotenv()` | Makes the key available to the SDK |
+| 5. Create client + model | `from anthropic import Anthropic` · `client = Anthropic()` · `model = "claude-sonnet-4-0"` | Client for requests, model name to use |
+
+> 💡 The lesson's example model name is **`"claude-sonnet-4-0"`**.
+
+### ⚙️ The `create` Function
+
+![Slide: The create function, with model, max_tokens and messages explained](assets/L5-making-a-request/create-function.png)
+
+`client.messages.create()` **generates text by making a request to Claude.**
+
+| Parameter | Slide explanation | Notes |
+|-----------|-------------------|-------|
+| `model` | Name of the model to use for generating text | e.g. `"claude-sonnet-4-0"` |
+| `max_tokens` | Caps the length of the response (slide example: **1000 tokens**) | **Safety limit, not a target.** If set to 1000, Claude stops after 1000 tokens even if it has more to say |
+| `messages` | Input to the model (list of messages to send) | The conversation history you send to Claude |
+
+### 💬 Understanding Messages
+
+![Slide: user message is content we want to feed into the model; assistant message is content the model has produced](assets/L5-making-a-request/messages-user-assistant.png)
+
+Messages represent the conversation, similar to a chat application.
+
+| Message type | `role` | Meaning |
+|--------------|--------|---------|
+| **User message** | `"user"` | Content **we want to feed into the model** (written by humans) |
+| **Assistant message** | `"assistant"` | Content **the model has produced** (responses Claude generated) |
+
+Each message is a **dictionary** with:
+- **`role`**: `"user"` or `"assistant"`
+- **`content`**: the actual text
+
+### 🚀 Making Your First Request
+
+```python
+message = client.messages.create(
+    model=model,
+    max_tokens=1000,
+    messages=[
+        {
+            "role": "user",
+            "content": "What is quantum computing? Answer in one sentence"
+        }
+    ]
+)
+```
+
+Claude processes the request and returns a **response object** with the generated text plus **metadata** about the request.
+
+### 📤 Extracting the Response
+
+```python
+message.content[0].text
+```
+
+- The response object holds a lot of information. Usually you only want the **generated text**, which is at **`message.content[0].text`**.
+- Example output: *"Quantum computing is a type of computation that leverages quantum mechanics principles like superposition and entanglement to process information using quantum bits (qubits)…"*
+
+### 📝 Quick Reference: Making a request (for exam prep)
+
+| Topic | Fact |
+|-------|------|
+| Packages | `anthropic`, `python-dotenv` |
+| Key storage | `.env` file with `ANTHROPIC_API_KEY`, listed in `.gitignore` |
+| Load env vars | `load_dotenv()` |
+| Client | `client = Anthropic()` |
+| Request function | `client.messages.create()` |
+| Required parameters | **`model`, `max_tokens`, `messages`** |
+| `max_tokens` | **Safety limit**, not a target length |
+| Roles | **`"user"`** (human input) · **`"assistant"`** (Claude's output) |
+| Message shape | Dict with **`role`** and **`content`** |
+| Get the text | **`message.content[0].text`** |
+
+### 🎓 Memory tip
+
+**Three to create: M-M-M** (**M**odel, **M**ax tokens, **M**essages). Key goes in **`.env`**, and `.env` goes in **`.gitignore`**. Text comes out of **`.content[0].text`**.
+
+🔗 Compare with Chapter 3: the request there listed **API key, model, messages, max tokens**. 📌 In this chapter's code the API key is not an argument of `create()`; it is set up through `.env` and the client.
+
+**Key features for exam:**
+- Install `anthropic` + `python-dotenv`. Keep the key in `.env`, add `.env` to `.gitignore`.
+- `client.messages.create()` takes **`model`, `max_tokens`, `messages`**.
+- `max_tokens` is a **cap**, not a goal. Claude stops early on its own.
+- Two roles: **`user`** and **`assistant`**. Each message = `{"role": …, "content": …}`.
+- The response text is at **`message.content[0].text`**.
 
 ## Chapter 6: Multi-Turn conversations
 
