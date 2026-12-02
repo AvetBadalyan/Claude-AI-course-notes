@@ -37,6 +37,14 @@ Short scenario-exam notes from all 30 lessons of the [aicertguides.com](https://
 |----------|----------|--------|
 | [ccar-f-exam-prep/README.md](ccar-f-exam-prep/README.md) | All 30 lessons · 5 domains · exam traps · cross-domain tables | ✅ Done |
 
+## 🎯 CCDV-F Exam Prep — Developer Foundations
+
+Scenario-exam notes for the **Claude Certified Developer (Foundations)** exam, built from the official v1.0 exam guide, the [aicertguides.com](https://aicertguides.com/ccdv-f/learn) Developer track and a guide written to the **7 December 2026** version. Covers both versions' weights, plain-English summaries, 12 decision rules and a fake-option detector.
+
+| Resource | Coverage | Status |
+|----------|----------|--------|
+| [ccdv-f-exam-prep/README.md](ccdv-f-exam-prep/README.md) | 8 domains · 27 skills · exam traps · real-names list | ✅ First version |
+
 ---
 
 <!-- Add new courses as rows above, each in its own folder: course-slug/README.md + course-slug/assets/ -->
